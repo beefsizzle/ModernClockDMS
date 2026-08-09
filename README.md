@@ -3,11 +3,7 @@
 A minimal desktop clock: a large day name over the date and time, on a transparent
 background with a drop shadow so it stays readable over any wallpaper.
 
-```
-              SUNDAY
-           09 AUG 2026
-          - 02:35 PM -
-```
+![Modern Clock widget](docs/screenshot.png)
 
 This is a port of [Prayag2's **Modern Clock**](https://github.com/Prayag2/kde_modernclock)
 KDE Plasma plasmoid to DMS / Quickshell. That plasmoid is itself a port of the
