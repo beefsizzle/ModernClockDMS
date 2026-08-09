@@ -110,4 +110,8 @@ and letter-spacing sliders are ignored while it is on.
 
 ## License
 
-GPL-3.0, matching the original plasmoid. See [LICENSE](LICENSE).
+The plugin code is GPL-3.0, matching the original plasmoid — see [LICENSE](LICENSE).
+
+The bundled fonts are covered separately: Poppins is redistributed under the SIL
+OFL 1.1, and Anurati is personal-use only and deliberately **not** tracked in git.
+See [NOTICE.md](NOTICE.md) for the details and sources.

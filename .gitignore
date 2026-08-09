@@ -1,5 +1,5 @@
 # Anurati is personal-use licensed and must not be redistributed.
-# Supply it yourself: see the "Fonts" section of README.md
+# Install it locally instead: see the "Fonts" section of README.md and NOTICE.md.
 fonts/Anurati.otf
 fonts/anurati.otf
 
@@ -7,3 +7,4 @@ fonts/anurati.otf
 *.swp
 *~
 .DS_Store
+.~lock.*#
