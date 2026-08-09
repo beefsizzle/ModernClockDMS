@@ -1,0 +1,9 @@
+# Anurati is personal-use licensed and must not be redistributed.
+# Supply it yourself: see the "Fonts" section of README.md
+fonts/Anurati.otf
+fonts/anurati.otf
+
+# Editor / OS noise
+*.swp
+*~
+.DS_Store
