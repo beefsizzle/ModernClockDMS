@@ -39,37 +39,23 @@ dms ipc call plugins reload modernClock
 
 ## Fonts
 
-The **Day Font** and **Date & Time Font** settings are searchable dropdowns listing
-every font installed on the system. Leave them on *Bundled default* to use the faces
-that ship in this plugin's `fonts/` folder — Anurati for the day line, Poppins for
-the date and time.
+Both faces ship in the `fonts/` folder and are used automatically — no setup
+needed for the original look:
 
-So there are two ways to get the original look, and the dropdown is the easier one:
-install Anurati system-wide (drop it in `~/.local/share/fonts/` and run
-`fc-cache -f`) and just pick it as the Day Font.
+- **Poppins** (`fonts/Poppins.ttf`) — Poppins Regular, SIL Open Font License 1.1,
+  see `fonts/OFL.txt`.
+- **Anurati** (`fonts/Anurati.otf`) — by Emmeran Richard, **free for personal use
+  only**; commercial use requires the designer's permission. See
+  [NOTICE.md](NOTICE.md) for the full provenance notes before redistributing or
+  using this plugin commercially.
 
-`fonts/Poppins.ttf` is included (Poppins Regular, SIL Open Font License 1.1 — see
-`fonts/OFL.txt`).
+The **Day Font** and **Date & Time Font** settings are searchable dropdowns
+listing every font installed on the system, with *Bundled default* selecting the
+faces above. If either bundled file is removed, the widget falls back to the DMS
+UI font (with a shell-log warning) rather than breaking.
 
-**Anurati is not included.** It is licensed for personal use only and cannot be
-redistributed. To use it as the *bundled default* rather than picking it from the
-dropdown, supply the file yourself:
-
-1. Download Anurati (for example from
-   [behance.net/gallery/40672099/ANURATI-Free-Font](https://www.behance.net/gallery/40672099/ANURATI-Free-Font)).
-2. Drop the file into this plugin's `fonts/` directory, named exactly `Anurati.otf`:
-
-```bash
-cp ~/Downloads/Anurati.otf ~/.config/DankMaterialShell/plugins/ModernClock/fonts/
-```
-
-3. Reload the plugin: `dms ipc call plugins reload modernClock`
-
-Without it the day line falls back to the DMS UI font and the shell log shows a
-warning — the widget still works, it just doesn't look like the original. Choosing
-an explicit Day Font in the settings suppresses that warning.
-
-Anurati has **no lowercase glyphs**, which is why *Uppercase Text* defaults to on.
+Anurati has **no lowercase glyphs** — 38 glyphs total, A–Z plus a little
+punctuation — which is why *Uppercase Text* defaults to on.
 
 ## Settings
 
@@ -106,12 +92,12 @@ and letter-spacing sliders are ignored while it is on.
 - Original plasmoid: [Prayag2/kde_modernclock](https://github.com/Prayag2/kde_modernclock) (GPL-3.0)
 - Original design: the [Mond](https://www.deviantart.com/koffiedev/art/Mond-767620271) Rainmeter skin
 - Poppins by Indian Type Foundry, Jonny Pinhorn (SIL OFL 1.1)
-- Anurati by Emmeran Richard (personal use only, not redistributed here)
+- Anurati by Emmeran Richard (free for personal use — see [NOTICE.md](NOTICE.md))
 
 ## License
 
 The plugin code is GPL-3.0, matching the original plasmoid — see [LICENSE](LICENSE).
 
-The bundled fonts are covered separately: Poppins is redistributed under the SIL
-OFL 1.1, and Anurati is personal-use only and deliberately **not** tracked in git.
-See [NOTICE.md](NOTICE.md) for the details and sources.
+The bundled fonts are covered separately and are **not** GPL: Poppins is under the
+SIL OFL 1.1, and Anurati is free for personal use only. See
+[NOTICE.md](NOTICE.md) for the details and sources.
