@@ -26,10 +26,23 @@ DesktopPluginComponent {
     readonly property string dateFormat: pluginData.dateFormat ?? "dd MMM yyyy"
     readonly property string alignment: pluginData.alignment ?? "center"
 
+    // ColorSetting round-trips a QML color through JSON, which serializes it as
+    // an {r,g,b,a,...} object rather than a hex string (see desktopClockCustomColor
+    // in settings.json). Accept either form so a picked color still applies.
+    function toColor(value, fallback) {
+        if (value === undefined || value === null)
+            return fallback;
+        if (typeof value === "string")
+            return value.length > 0 ? value : fallback;
+        if (typeof value === "object" && value.r !== undefined)
+            return Qt.rgba(value.r, value.g, value.b, value.a ?? 1);
+        return fallback;
+    }
+
     readonly property bool useThemeColors: pluginData.useThemeColors ?? false
-    readonly property color dayColor: useThemeColors ? Theme.surfaceText : (pluginData.dayColor ?? "#FFFFFF")
-    readonly property color dateColor: useThemeColors ? Theme.surfaceText : (pluginData.dateColor ?? "#FFFFFF")
-    readonly property color timeColor: useThemeColors ? Theme.surfaceText : (pluginData.timeColor ?? "#FFFFFF")
+    readonly property color dayColor: useThemeColors ? Theme.surfaceText : toColor(pluginData.dayColor, "#FFFFFF")
+    readonly property color dateColor: useThemeColors ? Theme.surfaceText : toColor(pluginData.dateColor, "#FFFFFF")
+    readonly property color timeColor: useThemeColors ? Theme.surfaceText : toColor(pluginData.timeColor, "#FFFFFF")
 
     readonly property int shadowStrength: pluginData.shadowStrength ?? 60
     readonly property real backgroundOpacity: (pluginData.backgroundOpacity ?? 0) / 100
@@ -117,6 +130,10 @@ DesktopPluginComponent {
             anchors.horizontalCenter: root.alignment === "center" ? parent.horizontalCenter : undefined
             anchors.left: root.alignment === "left" ? parent.left : undefined
             anchors.right: root.alignment === "right" ? parent.right : undefined
+            // Keep edge-aligned text off the widget bounds, or the shadow layer
+            // (which is exactly the widget rect) clips the outermost glyphs.
+            anchors.leftMargin: Theme.spacingS
+            anchors.rightMargin: Theme.spacingS
 
             Text {
                 id: dayText
