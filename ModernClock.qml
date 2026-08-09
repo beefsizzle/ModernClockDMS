@@ -65,8 +65,8 @@ DesktopPluginComponent {
         id: anuratiFont
         source: Qt.resolvedUrl("fonts/Anurati.otf")
         onStatusChanged: {
-            if (status === FontLoader.Error)
-                console.warn("ModernClock: fonts/Anurati.otf could not be loaded - " + "falling back to the DMS UI font. See the plugin README for how to install it.");
+            if (status === FontLoader.Error && root.dayFontFamily === "")
+                console.warn("ModernClock: fonts/Anurati.otf could not be loaded - " + "falling back to the DMS UI font. Drop the file in, or pick a Day Font " + "in the plugin settings. See the plugin README.");
         }
     }
 
@@ -79,8 +79,21 @@ DesktopPluginComponent {
         }
     }
 
-    readonly property string dayFamily: anuratiFont.status === FontLoader.Ready ? anuratiFont.font.family : Theme.fontFamily
-    readonly property string bodyFamily: poppinsFont.status === FontLoader.Ready ? poppinsFont.font.family : Theme.fontFamily
+    // An explicit family chosen in the settings panel wins; otherwise fall back
+    // to the bundled face, and to the DMS UI font if that file is missing.
+    readonly property string dayFontFamily: pluginData.dayFontFamily ?? ""
+    readonly property string bodyFontFamily: pluginData.bodyFontFamily ?? ""
+
+    readonly property string dayFamily: {
+        if (dayFontFamily !== "")
+            return dayFontFamily;
+        return anuratiFont.status === FontLoader.Ready ? anuratiFont.font.family : Theme.fontFamily;
+    }
+    readonly property string bodyFamily: {
+        if (bodyFontFamily !== "")
+            return bodyFontFamily;
+        return poppinsFont.status === FontLoader.Ready ? poppinsFont.font.family : Theme.fontFamily;
+    }
 
     SystemClock {
         id: systemClock

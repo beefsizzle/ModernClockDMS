@@ -39,11 +39,21 @@ dms ipc call plugins reload modernClock
 
 ## Fonts
 
+The **Day Font** and **Date & Time Font** settings are searchable dropdowns listing
+every font installed on the system. Leave them on *Bundled default* to use the faces
+that ship in this plugin's `fonts/` folder — Anurati for the day line, Poppins for
+the date and time.
+
+So there are two ways to get the original look, and the dropdown is the easier one:
+install Anurati system-wide (drop it in `~/.local/share/fonts/` and run
+`fc-cache -f`) and just pick it as the Day Font.
+
 `fonts/Poppins.ttf` is included (Poppins Regular, SIL Open Font License 1.1 — see
 `fonts/OFL.txt`).
 
 **Anurati is not included.** It is licensed for personal use only and cannot be
-redistributed, so you have to supply it yourself:
+redistributed. To use it as the *bundled default* rather than picking it from the
+dropdown, supply the file yourself:
 
 1. Download Anurati (for example from
    [behance.net/gallery/40672099/ANURATI-Free-Font](https://www.behance.net/gallery/40672099/ANURATI-Free-Font)).
@@ -56,7 +66,8 @@ cp ~/Downloads/Anurati.otf ~/.config/DankMaterialShell/plugins/ModernClock/fonts
 3. Reload the plugin: `dms ipc call plugins reload modernClock`
 
 Without it the day line falls back to the DMS UI font and the shell log shows a
-warning — the widget still works, it just doesn't look like the original.
+warning — the widget still works, it just doesn't look like the original. Choosing
+an explicit Day Font in the settings suppresses that warning.
 
 Anurati has **no lowercase glyphs**, which is why *Uppercase Text* defaults to on.
 
@@ -64,6 +75,8 @@ Anurati has **no lowercase glyphs**, which is why *Uppercase Text* defaults to o
 
 | Setting | Default | Notes |
 | --- | --- | --- |
+| Day Font | Bundled default | Searchable list of every installed font |
+| Date & Time Font | Bundled default | Searchable list of every installed font |
 | Show Day / Date / Time | on | Each line toggles independently |
 | 24-Hour Format | off | Off matches the original (`hh:mm AP`) |
 | Show Seconds | off | Switches the clock to second precision |

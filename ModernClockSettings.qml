@@ -1,10 +1,123 @@
 import QtQuick
 import qs.Common
+import qs.Widgets
 import qs.Modules.Plugins
 
 PluginSettings {
     id: root
     pluginId: "modernClock"
+
+    // A searchable font-family picker.
+    //
+    // This has to be an inline component rather than its own FontSetting.qml:
+    // Quickshell loads plugin QML through a synthesized module namespace, so a
+    // sibling file is not resolvable as a type ("FontSetting is not a type").
+    //
+    // The stock SelectionSetting builds its DankDropdown without
+    // enableFuzzySearch, which makes a ~700 entry font list unusable, so this
+    // drives DankDropdown directly. It follows the same settingKey /
+    // loadValue() / findSettings() contract as the built-in setting components,
+    // so PluginSettings reparents and reloads it like any other row.
+    //
+    // An empty stored value means "use the font bundled with the plugin".
+    component FontSetting: Column {
+        id: fontRow
+
+        required property string settingKey
+        required property string label
+        property string description: ""
+        property string defaultValue: ""
+        property string value: defaultValue
+        property string bundledLabel: "Bundled default"
+
+        width: parent.width
+        spacing: Theme.spacingS
+
+        property bool isInitialized: false
+        property var families: [bundledLabel]
+        property bool enumerated: false
+
+        // Qt.fontFamilies() walks the whole font database, so do it once and
+        // off the initial binding pass.
+        function enumerateFonts() {
+            if (enumerated)
+                return;
+            const fonts = Qt.fontFamilies().filter(f => !f.startsWith("."));
+            fonts.sort();
+            fonts.unshift(bundledLabel);
+            families = fonts;
+            enumerated = true;
+        }
+
+        function loadValue() {
+            const settings = findSettings();
+            if (settings && settings.pluginService) {
+                value = settings.loadValue(settingKey, defaultValue);
+                isInitialized = true;
+            }
+        }
+
+        function findSettings() {
+            let item = parent;
+            while (item) {
+                if (item.saveValue !== undefined && item.loadValue !== undefined)
+                    return item;
+                item = item.parent;
+            }
+            return null;
+        }
+
+        onValueChanged: {
+            if (!isInitialized)
+                return;
+            const settings = findSettings();
+            if (settings)
+                settings.saveValue(settingKey, value);
+        }
+
+        Component.onCompleted: {
+            Qt.callLater(enumerateFonts);
+            Qt.callLater(loadValue);
+        }
+
+        DankDropdown {
+            width: parent.width
+            text: fontRow.label
+            description: fontRow.description
+            enableFuzzySearch: true
+            maxPopupHeight: 400
+            options: fontRow.families
+            currentValue: fontRow.value === "" ? fontRow.bundledLabel : fontRow.value
+            onValueChanged: newValue => {
+                fontRow.value = newValue === fontRow.bundledLabel ? "" : newValue;
+            }
+        }
+    }
+
+    // Register the bundled faces so they appear in the pickers below even when
+    // the widget itself has not been placed on a desktop yet. FontLoader is not
+    // an Item, so PluginSettings leaves these out of the visible column.
+    FontLoader {
+        source: Qt.resolvedUrl("fonts/Anurati.otf")
+    }
+
+    FontLoader {
+        source: Qt.resolvedUrl("fonts/Poppins.ttf")
+    }
+
+    FontSetting {
+        settingKey: "dayFontFamily"
+        label: "Day Font"
+        description: "Bundled default is Anurati, from this plugin's fonts folder"
+        defaultValue: ""
+    }
+
+    FontSetting {
+        settingKey: "bodyFontFamily"
+        label: "Date & Time Font"
+        description: "Bundled default is Poppins, from this plugin's fonts folder"
+        defaultValue: ""
+    }
 
     ToggleSetting {
         settingKey: "showDay"
