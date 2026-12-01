@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -13,9 +14,9 @@ PluginSettings {
     // Quickshell loads plugin QML through a synthesized module namespace, so a
     // sibling file is not resolvable as a type ("FontSetting is not a type").
     //
-    // The stock SelectionSetting builds its DankDropdown without
+    // The stock SelectionSetting builds its DDropdown without
     // enableFuzzySearch, which makes a ~700 entry font list unusable, so this
-    // drives DankDropdown directly. It follows the same settingKey /
+    // drives DDropdown directly. It follows the same settingKey /
     // loadValue() / findSettings() contract as the built-in setting components,
     // so PluginSettings reparents and reloads it like any other row.
     //
@@ -80,7 +81,7 @@ PluginSettings {
             Qt.callLater(loadValue);
         }
 
-        DankDropdown {
+        DDropdown {
             width: parent.width
             text: fontRow.label
             description: fontRow.description
